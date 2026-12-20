@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rifat — Portfolio Admin</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #07070a; color: #f2f2f4; font-family: 'Segoe UI', system-ui, sans-serif; padding: 20px 14px 60px; }
+  .wrap { max-width: 640px; margin: 0 auto; }
+  h1 { font-size: 24px; letter-spacing: .5px; }
+  h1 span { color: #ff3b1f; }
+  .sub { color: #9a9aa5; font-size: 14px; margin: 6px 0 22px; }
+  .card { background: #101014; border: 1px solid #232329; border-radius: 16px; padding: 18px; margin-bottom: 18px; }
+  .card h2 { font-size: 17px; margin-bottom: 12px; }
+  label { display: block; font-size: 13px; color: #b9b9c2; margin: 12px 0 5px; }
+  input, textarea, select { width: 100%; background: #0a0a0e; border: 1px solid #2c2c34; border-radius: 10px; color: #fff; padding: 11px 12px; font-size: 15px; font-family: inherit; }
+  textarea { min-height: 74px; resize: vertical; }
+  button { background: linear-gradient(135deg, #ff3b1f, #ff7a18); color: #fff; border: 0; border-radius: 10px; padding: 12px 18px; font-size: 15px; font-weight: 700; cursor: pointer; width: 100%; margin-top: 16px; }
+  button:disabled { opacity: .5; }
+  button.ghost { background: #1a1a20; border: 1px solid #33333c; font-weight: 600; }
+  button.del { width: auto; margin: 0; padding: 6px 12px; font-size: 13px; background: #2a1113; border: 1px solid #5a1d20; color: #ff8f84; }
+  .item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid #1e1e24; }
+  .item:first-of-type { border-top: 0; }
+  .item b { font-size: 15px; }
+  .item small { display: block; color: #8b8b96; font-size: 12px; margin-top: 2px; }
+  #status { position: sticky; top: 10px; z-index: 5; display: none; border-radius: 12px; padding: 12px 14px; font-size: 14px; margin-bottom: 16px; }
+  #status.ok { display: block; background: #0f2a17; border: 1px solid #1f5a30; color: #9fe8b1; }
+  #status.err { display: block; background: #2a1113; border: 1px solid #5a1d20; color: #ffb3ab; }
+  #status.busy { display: block; background: #141428; border: 1px solid #2c2c5a; color: #c5c5ff; }
+  .hint { font-size: 13px; color: #8b8b96; line-height: 1.55; margin-top: 10px; }
+  a { color: #ff7a18; }
+  .hidden { display: none; }
+  .modes { display: flex; gap: 8px; margin-bottom: 16px; }
+  .modes button { margin-top: 0; }
+  .modes button.off { background: #1a1a20; border: 1px solid #33333c; font-weight: 600; }
+  #copyCard textarea { min-height: 110px; font-size: 12px; font-family: monospace; }
+  .steps { font-size: 14px; line-height: 1.7; color: #d8d8de; margin-top: 10px; }
+  .steps b { color: #fff; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>RIFAT <span>.</span> — Admin Dashboard</h1>
+  <p class="sub">এখান থেকে post করলেই তোমার portfolio site-এ চলে যাবে। <a href="https://rifat2654.github.io/rifat-portfolio/" target="_blank">Site-টা দেখো ↗</a></p>
+
+  <div id="status"></div>
+
+  <!-- Mode switch: token (auto) vs no-token (copy-paste) -->
+  <div class="modes">
+    <button id="modeTokenBtn" type="button">🔑 Token দিয়ে</button>
+    <button id="modeNoTokenBtn" type="button" class="off">📋 Token ছাড়া</button>
+  </div>
+
+  <!-- No-token result: full updated content.js to copy-paste -->
+  <div class="card hidden" id="copyCard">
+    <h2>✅ পোস্ট তৈরি! এখন শুধু বসিয়ে দাও</h2>
+    <p class="hint">নিচের লেখাটা পুরো content.js ফাইল — এতে তোমার নতুন post-টা ঢুকে গেছে।</p>
+    <label>পুরো লেখা (এটাই copy করবে)</label>
+    <textarea id="copyText" readonly></textarea>
+    <button id="copyBtn" type="button">📋 পুরো লেখা Copy করো</button>
+    <div class="steps">
+      <b>এরপর এই ৩টা step:</b><br>
+      1️⃣ <a href="https://github.com/rifat2654/rifat-portfolio/edit/main/content.js" target="_blank">এখানে click করে content.js Edit খোলো ↗</a><br>
+      2️⃣ ভেতরের সব লেখা select করে (Ctrl+A) মুছে copy করা লেখাটা paste করো (Ctrl+V)<br>
+      3️⃣ নিচে সবুজ <b>Commit changes</b> চাপো — ১–২ মিনিটে site-এ post চলে আসবে।
+    </div>
+  </div>
+
+  <!-- Token setup -->
+  <div class="card" id="tokenCard">
+    <h2>🔑 প্রথমে GitHub Token বসাও (একবারই)</h2>
+    <label>GitHub Token</label>
+    <input id="tokenInput" type="password" placeholder="github_pat_...">
+    <button id="saveTokenBtn">Token Save করো</button>
+    <p class="hint">Token-টা শুধু তোমার এই browser-এই থাকে — অন্য কেউ দেখতে পায় না। Token ছাড়া এই page থেকে কেউ কিছু বদলাতে পারবে না। Token হারালে নতুন বানিয়ে এখানে বসালেই হবে।</p>
+    <p class="hint">Token বানাতে ঝামেলা হলে উপরে <b>📋 Token ছাড়া</b> চাপো — তখন কোনো token লাগবে না, শুধু লেখা copy করে GitHub-এ বসাতে হবে।</p>
+  </div>
+
+  <div id="mainArea" class="hidden">
+    <!-- New project -->
+    <div class="card">
+      <h2>🚀 নতুন Project পোস্ট করো</h2>
+      <label>Project-এর নাম</label>
+      <input id="pTitle" placeholder="যেমন: Amar Notun Bot">
+      <label>ধরন (Category)</label>
+      <select id="pCat">
+        <option value="ai|AI Platform">AI Platform</option>
+        <option value="telegram|Telegram Bot">Telegram Bot</option>
+        <option value="web|Web App">Web App</option>
+        <option value="telegram web|Telegram · Web App">Telegram Bot + Web App</option>
+        <option value="ai telegram web|AI Platform">AI + Telegram + Web</option>
+      </select>
+      <label>বর্ণনা (Description)</label>
+      <textarea id="pDesc" placeholder="Project-টা কী করে, ১–২ লাইনে লেখো"></textarea>
+      <label>Live Link (URL)</label>
+      <input id="pUrl" placeholder="https://t.me/...">
+      <button id="postProjectBtn">📤 Project পোস্ট করো</button>
+    </div>
+
+    <!-- New review -->
+    <div class="card">
+      <h2>⭐ নতুন Client Review পোস্ট করো</h2>
+      <label>Client-এর নাম</label>
+      <input id="rName" placeholder="যেমন: Karim Ahmed">
+      <label>পরিচয় (Role)</label>
+      <input id="rRole" placeholder="যেমন: Shop Owner">
+      <label>Review-এর লেখা</label>
+      <textarea id="rText" placeholder="Client যা বলেছে, হুবহু লেখো"></textarea>
+      <label>Star</label>
+      <select id="rStars">
+        <option value="5">★★★★★ (5)</option>
+        <option value="4">★★★★☆ (4)</option>
+        <option value="3">★★★☆☆ (3)</option>
+      </select>
+      <button id="postReviewBtn">📤 Review পোস্ট করো</button>
+      <p class="hint">আসল review পোস্ট করার পর নিচের list থেকে Sample review গুলো মুছে দিও।</p>
+    </div>
+
+    <!-- Lists -->
+    <div class="card">
+      <h2>📁 তোমার Projects</h2>
+      <div id="projectList"></div>
+    </div>
+    <div class="card">
+      <h2>💬 তোমার Reviews</h2>
+      <div id="reviewList"></div>
+    </div>
+
+    <button class="ghost" id="changeTokenBtn">🔑 Token বদলাও</button>
+  </div>
+</div>
+
+<script>
+var REPO = 'rifat2654/rifat-portfolio';
+var API = 'https://api.github.com/repos/' + REPO + '/contents/content.js';
+var RAW_URL = 'https://raw.githubusercontent.com/rifat2654/rifat-portfolio/main/content.js';
+var token = localStorage.getItem('rifat_admin_token') || '';
+var SITE = null, SHA = null;
+var mode = 'token'; /* 'token' = auto post via GitHub API, 'notoken' = copy-paste full file */
+
+function $(id) { return document.getElementById(id); }
+function status(msg, kind) {
+  var s = $('status');
+  s.textContent = msg;
+  s.className = kind || '';
+  if (kind === 'ok') setTimeout(function () { s.className = ''; s.style.display = 'none'; }, 9000);
+  else s.style.display = 'block';
+}
+function b64decode(s) { return decodeURIComponent(escape(atob(s.replace(/\s/g, '')))); }
+function b64encode(s) { return btoa(unescape(encodeURIComponent(s))); }
+
+function gh(opts) {
+  opts = opts || {};
+  opts.headers = { 'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github+json' };
+  return fetch(API + (opts.method ? '' : '?ref=main&t=' + Date.now()), opts).then(function (r) {
+    if (!r.ok) throw new Error('GitHub ' + r.status);
+    return r.json();
+  });
+}
+
+function load() {
+  if (!token) { $('tokenCard').classList.remove('hidden'); $('mainArea').classList.add('hidden'); return; }
+  status('⏳ তোমার content লোড হচ্ছে...', 'busy');
+  gh().then(function (j) {
+    SHA = j.sha;
+    var text = b64decode(j.content);
+    SITE = new Function(text + '\n;return SITE;')();
+    $('tokenCard').classList.add('hidden');
+    $('mainArea').classList.remove('hidden');
+    $('status').style.display = 'none';
+    renderLists();
+  }).catch(function (e) {
+    $('tokenCard').classList.remove('hidden');
+    $('mainArea').classList.add('hidden');
+    status('❌ Token কাজ করছে না (' + e.message + ') — ঠিক token বসিয়েছ তো? নতুন token বসিয়ে আবার চেষ্টা করো।', 'err');
+  });
+}
+
+function buildFullText() {
+  return '/* Rifat portfolio content — Admin Dashboard থেকে update করা */\nvar SITE = ' + JSON.stringify(SITE, null, 2) + ';\n';
+}
+
+function save(msg) {
+  var text = buildFullText();
+  return gh({ method: 'PUT', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ message: msg, content: b64encode(text), sha: SHA, branch: 'main' })
+  }).then(function (j) { SHA = j.content.sha; });
+}
+
+/* No-token mode: content.js is public, so it can be read without any token. */
+function loadPublic() {
+  status('⏳ তোমার content লোড হচ্ছে...', 'busy');
+  fetch(RAW_URL + '?t=' + Date.now()).then(function (r) {
+    if (!r.ok) throw new Error('লোড হয়নি (' + r.status + ')');
+    return r.text();
+  }).then(function (text) {
+    SITE = new Function(text + '\n;return SITE;')();
+    $('tokenCard').classList.add('hidden');
+    $('mainArea').classList.remove('hidden');
+    $('status').style.display = 'none';
+    renderLists();
+    status('✅ Token ছাড়া মোড চালু — form ভরে পোস্ট চাপলেই লেখা তৈরি হবে, সেটা copy করে GitHub-এ বসাবে।', 'ok');
+  }).catch(function (e) {
+    status('❌ Content লোড হয়নি (' + e.message + ') — নেট চেক করে পেজটা refresh করো।', 'err');
+  });
+}
+
+function showCopyResult() {
+  $('copyText').value = buildFullText();
+  $('copyCard').classList.remove('hidden');
+  $('copyCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function setMode(m) {
+  mode = m;
+  $('modeTokenBtn').classList.toggle('off', m !== 'token');
+  $('modeNoTokenBtn').classList.toggle('off', m !== 'notoken');
+  $('copyCard').classList.add('hidden');
+  if (m === 'notoken') { loadPublic(); }
+  else { load(); }
+}
+
+function cover(title) {
+  var t = title.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">'
+    + '<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#12060a"/><stop offset="1" stop-color="#1c0d10"/></linearGradient>'
+    + '<linearGradient id="ac" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff3b1f"/><stop offset="1" stop-color="#ff7a18"/></linearGradient></defs>'
+    + '<rect width="800" height="500" fill="url(#bg)"/>'
+    + '<circle cx="700" cy="60" r="165" fill="#ff3b1f" opacity="0.10"/><circle cx="75" cy="450" r="125" fill="#ff7a18" opacity="0.07"/>'
+    + '<rect x="240" y="150" width="320" height="180" rx="18" fill="#160a0d" stroke="#ff3b1f" stroke-opacity="0.4" stroke-width="2"/>'
+    + '<rect x="268" y="182" width="150" height="14" rx="7" fill="#5a2320"/>'
+    + '<rect x="268" y="216" width="264" height="34" rx="10" fill="url(#ac)" opacity="0.85"/>'
+    + '<rect x="268" y="268" width="180" height="12" rx="6" fill="#3a1a18"/><rect x="268" y="292" width="120" height="12" rx="6" fill="#2a1214"/>'
+    + '<text x="400" y="470" text-anchor="middle" font-family="Georgia, serif" font-size="24" letter-spacing="4" fill="#ff8a5c">' + t.toUpperCase() + '</text></svg>';
+  return 'data:image/svg+xml;base64,' + b64encode(svg);
+}
+
+function renderLists() {
+  var pl = $('projectList'); pl.innerHTML = '';
+  SITE.projects.forEach(function (p, i) {
+    var d = document.createElement('div'); d.className = 'item';
+    d.innerHTML = '<div><b></b><small></small></div>';
+    d.querySelector('b').textContent = p.title;
+    d.querySelector('small').textContent = p.catLabel || '';
+    if (mode !== 'notoken') {
+      var b = document.createElement('button'); b.className = 'del'; b.textContent = 'মুছো';
+      b.onclick = function () { delProject(i); };
+      d.appendChild(b);
+    }
+    pl.appendChild(d);
+  });
+  var rl = $('reviewList'); rl.innerHTML = '';
+  SITE.testimonials.forEach(function (t, i) {
+    var d = document.createElement('div'); d.className = 'item';
+    d.innerHTML = '<div><b></b><small></small></div>';
+    d.querySelector('b').textContent = t.name;
+    d.querySelector('small').textContent = t.role || '';
+    if (mode !== 'notoken') {
+      var b = document.createElement('button'); b.className = 'del'; b.textContent = 'মুছো';
+      b.onclick = function () { delReview(i); };
+      d.appendChild(b);
+    }
+    rl.appendChild(d);
+  });
+}
+
+function busy(btn, on) { btn.disabled = on; }
+
+$('saveTokenBtn').onclick = function () {
+  var v = $('tokenInput').value.trim();
+  if (!v) { status('❌ আগে token-টা বসাও।', 'err'); return; }
+  token = v; localStorage.setItem('rifat_admin_token', v);
+  load();
+};
+$('changeTokenBtn').onclick = function () {
+  localStorage.removeItem('rifat_admin_token'); token = '';
+  $('tokenInput').value = '';
+  $('tokenCard').classList.remove('hidden'); $('mainArea').classList.add('hidden');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+};
+
+$('postProjectBtn').onclick = function () {
+  var title = $('pTitle').value.trim(), desc = $('pDesc').value.trim(), url = $('pUrl').value.trim();
+  if (!title || !desc || !url) { status('❌ নাম, বর্ণনা আর link — তিনটাই লাগবে।', 'err'); return; }
+  var parts = $('pCat').value.split('|');
+  SITE.projects.push({ img: cover(title), cat: parts[0], catLabel: parts[1], title: title, desc: desc, url: url });
+  if (mode === 'notoken') {
+    $('pTitle').value = $('pDesc').value = $('pUrl').value = '';
+    renderLists();
+    showCopyResult();
+    status('✅ Project-এর লেখা তৈরি! নিচের লেখাটা Copy করে GitHub-এ বসাও (৩টা step লেখা আছে)।', 'ok');
+    return;
+  }
+  var btn = this; busy(btn, true);
+  status('⏳ Project পোস্ট হচ্ছে...', 'busy');
+  save('Add project: ' + title).then(function () {
+    $('pTitle').value = $('pDesc').value = $('pUrl').value = '';
+    renderLists(); busy(btn, false);
+    status('✅ Project পোস্ট হয়ে গেছে! ১–২ মিনিটের মধ্যে site-এ দেখা যাবে।', 'ok');
+  }).catch(function (e) { busy(btn, false); status('❌ পোস্ট হয়নি (' + e.message + ') — আবার চেষ্টা করো।', 'err'); });
+};
+
+$('postReviewBtn').onclick = function () {
+  var name = $('rName').value.trim(), role = $('rRole').value.trim(), text = $('rText').value.trim();
+  if (!name || !text) { status('❌ Client-এর নাম আর review-এর লেখা লাগবে।', 'err'); return; }
+  SITE.testimonials.push({ text: text, name: name, role: role, stars: parseInt($('rStars').value, 10) });
+  if (mode === 'notoken') {
+    $('rName').value = $('rRole').value = $('rText').value = '';
+    renderLists();
+    showCopyResult();
+    status('✅ Review-এর লেখা তৈরি! নিচের লেখাটা Copy করে GitHub-এ বসাও (৩টা step লেখা আছে)।', 'ok');
+    return;
+  }
+  var btn = this; busy(btn, true);
+  status('⏳ Review পোস্ট হচ্ছে...', 'busy');
+  save('Add review: ' + name).then(function () {
+    $('rName').value = $('rRole').value = $('rText').value = '';
+    renderLists(); busy(btn, false);
+    status('✅ Review পোস্ট হয়ে গেছে! ১–২ মিনিটের মধ্যে site-এ দেখা যাবে।', 'ok');
+  }).catch(function (e) { busy(btn, false); status('❌ পোস্ট হয়নি (' + e.message + ') — আবার চেষ্টা করো।', 'err'); });
+};
+
+function delProject(i) {
+  if (!confirm('এই project-টা মুছে ফেলবে?')) return;
+  var t = SITE.projects[i].title;
+  SITE.projects.splice(i, 1);
+  status('⏳ মোছা হচ্ছে...', 'busy');
+  save('Remove project: ' + t).then(function () { renderLists(); status('✅ মুছে ফেলা হয়েছে।', 'ok'); })
+    .catch(function (e) { status('❌ মোছা যায়নি (' + e.message + ')।', 'err'); load(); });
+}
+function delReview(i) {
+  if (!confirm('এই review-টা মুছে ফেলবে?')) return;
+  var t = SITE.testimonials[i].name;
+  SITE.testimonials.splice(i, 1);
+  status('⏳ মোছা হচ্ছে...', 'busy');
+  save('Remove review: ' + t).then(function () { renderLists(); status('✅ মুছে ফেলা হয়েছে।', 'ok'); })
+    .catch(function (e) { status('❌ মোছা যায়নি (' + e.message + ')।', 'err'); load(); });
+}
+
+$('modeTokenBtn').onclick = function () { setMode('token'); };
+$('modeNoTokenBtn').onclick = function () { setMode('notoken'); };
+$('copyBtn').onclick = function () {
+  var t = $('copyText');
+  t.select();
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(t.value).then(function () {
+      status('✅ Copy হয়ে গেছে! এখন GitHub Edit page-এ গিয়ে paste করো।', 'ok');
+    }).catch(function () { status('❌ Copy হয়নি — লেখাটা select করে নিজে Ctrl+C চাপো।', 'err'); });
+  } else {
+    try { document.execCommand('copy'); status('✅ Copy হয়ে গেছে! এখন GitHub Edit page-এ গিয়ে paste করো।', 'ok'); }
+    catch (e) { status('❌ Copy হয়নি — লেখাটা select করে নিজে Ctrl+C চাপো।', 'err'); }
+  }
+};
+
+/* Delete needs the token API — block it clearly in no-token mode. */
+var _delProject = delProject, _delReview = delReview;
+delProject = function (i) {
+  if (mode === 'notoken') { status('❌ মোছার জন্য Token মোড লাগবে — উপরে 🔑 Token দিয়ে চাপো।', 'err'); return; }
+  _delProject(i);
+};
+delReview = function (i) {
+  if (mode === 'notoken') { status('❌ মোছার জন্য Token মোড লাগবে — উপরে 🔑 Token দিয়ে চাপো।', 'err'); return; }
+  _delReview(i);
+};
+
+if (token) { $('tokenInput').value = token; load(); }
+</script>
+</body>
+</html>
