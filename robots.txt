@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://rifatpro.github.io/rifat-portfolio/sitemap.xm
+Sitemap: https://rifatpro.github.io/rifat-portfolio/sitemap.xml
 
