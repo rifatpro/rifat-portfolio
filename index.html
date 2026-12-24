@@ -1214,14 +1214,35 @@ header.nav.nav-hidden{transform:translateY(-140%)}
 </section>
 
 <!-- ================= TESTIMONIALS ================= -->
-<section id="testimonials" hidden style="display:none">
+<section id="testimonials">
   <div class="wrap">
     <div class="sec-head center reveal">
       <span class="sec-tag">Testimonials</span>
-      <h2>What clients <span class="grad">will say here</span></h2>
-      <p>This space is reserved for real client reviews. The samples below are clearly-marked placeholders to show the layout — replace them in the SITE CONFIG as genuine reviews come in.</p>
+      <h2>Client <span class="grad">reviews</span></h2>
+      <p>Worked with me? Your honest review helps the next client decide. Reviews are published here after a quick check — no fake reviews, ever.</p>
     </div>
-    <div class="carousel reveal">
+    <div class="review-form glass reveal" style="max-width:640px;margin:28px auto 0;padding:26px;border-radius:20px;text-align:left">
+      <h3 style="margin:0 0 16px;font-size:20px">Leave a review</h3>
+      <label style="display:block;margin-bottom:12px;font-size:14px">Your name
+        <input id="rvName" type="text" placeholder="e.g. Rahim Uddin" style="width:100%;margin-top:6px;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.05);color:inherit;font:inherit;box-sizing:border-box">
+      </label>
+      <label style="display:block;margin-bottom:12px;font-size:14px">Service you took
+        <select id="rvService" style="width:100%;margin-top:6px;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.15);background:rgba(20,16,18,.9);color:inherit;font:inherit;box-sizing:border-box">
+          <option>Web Design</option><option>Telegram Bot</option><option>Video Editing</option><option>Digital Marketing</option><option>SEO</option><option>Digital Product</option><option>Other</option>
+        </select>
+      </label>
+      <label style="display:block;margin-bottom:12px;font-size:14px">Rating
+        <select id="rvStars" style="width:100%;margin-top:6px;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.15);background:rgba(20,16,18,.9);color:inherit;font:inherit;box-sizing:border-box">
+          <option value="5">★★★★★ (5)</option><option value="4">★★★★☆ (4)</option><option value="3">★★★☆☆ (3)</option><option value="2">★★☆☆☆ (2)</option><option value="1">★☆☆☆☆ (1)</option>
+        </select>
+      </label>
+      <label style="display:block;margin-bottom:16px;font-size:14px">Your review
+        <textarea id="rvText" rows="4" placeholder="How was the work, communication and delivery?" style="width:100%;margin-top:6px;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.05);color:inherit;font:inherit;box-sizing:border-box"></textarea>
+      </label>
+      <button id="rvSend" type="button" style="width:100%;padding:14px;border:0;border-radius:999px;background:linear-gradient(135deg,#ff7a18,#ff3d00);color:#fff;font:inherit;font-weight:700;cursor:pointer">Send review on WhatsApp</button>
+      <p id="rvMsg" style="margin:10px 0 0;font-size:13px;opacity:.75"></p>
+    </div>
+    <div class="carousel reveal" id="reviewCarousel" style="margin-top:28px">
       <div class="car-viewport glass">
         <div class="car-track" id="carTrack"><!-- Slides are rendered from the SITE CONFIG in the script below --></div>
       </div>
@@ -1520,8 +1541,8 @@ var REAL_TESTIMONIALS = SITE.testimonials.filter(function (t) {
 });
 var tstSection = $("#testimonials");
 if (tstSection) {
-  if (REAL_TESTIMONIALS.length) { tstSection.removeAttribute("hidden"); tstSection.style.display = ""; }
-  else { tstSection.style.display = "none"; }
+  var car = document.getElementById("reviewCarousel");
+  if (car && !REAL_TESTIMONIALS.length) car.style.display = "none";
 }
 $("#carTrack").innerHTML = REAL_TESTIMONIALS.map(function (t) {
   var stars = ""; for (var i = 0; i < t.stars; i++) stars += "★";
@@ -2037,6 +2058,19 @@ if(bb)bb.addEventListener('click',function(){
  else window.scrollTo({top:0,behavior:'smooth'});
 });
 })();
+</script>
+<script>
+document.getElementById("rvSend").addEventListener("click",function(){
+  var name=document.getElementById("rvName").value.trim();
+  var svc=document.getElementById("rvService").value;
+  var stars=document.getElementById("rvStars").value;
+  var text=document.getElementById("rvText").value.trim();
+  var msg=document.getElementById("rvMsg");
+  if(!name||!text){msg.textContent="Please write your name and review first.";return;}
+  var body="New review for Rifat Hasan\nName: "+name+"\nService: "+svc+"\nRating: "+stars+"/5\nReview: "+text;
+  window.open("https://wa.me/8801580903948?text="+encodeURIComponent(body),"_blank");
+  msg.textContent="Opening WhatsApp — press send there and your review reaches Rifat.";
+});
 </script>
 </body>
 </html>
