@@ -99,7 +99,7 @@
 
   /* ============ NAV (floating pill + sub-menus, 2026-12-24) ============ */
   header.nav{position:sticky;top:10px;z-index:100;height:var(--nav-h);
-    width:min(1180px,calc(100% - 28px));margin:10px auto 0;border-radius:999px;
+    width:min(1400px,calc(100% - 28px));margin:10px auto 0;border-radius:999px;
     background:rgba(17,17,21,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
     border:1px solid var(--line);box-shadow:0 18px 44px rgba(0,0,0,.45);transition:box-shadow .35s}
   header.nav.scrolled{box-shadow:0 22px 54px rgba(0,0,0,.6)}
@@ -143,7 +143,7 @@
 
   /* ============ BUTTONS ============ */
   .btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:9px;
-    padding:13px 26px;border-radius:11px;font-weight:600;font-size:15.5px;border:1px solid transparent;transition:transform .3s var(--ease-out),box-shadow .3s,background .3s,border-color .3s;white-space:nowrap}
+    padding:13px 26px;border-radius:999px;font-weight:600;font-size:15.5px;border:1px solid transparent;transition:transform .3s var(--ease-out),box-shadow .3s,background .3s,border-color .3s;white-space:nowrap}
   .btn svg{width:18px;height:18px;flex:none}
   .btn-primary{background:var(--grad);color:#fff;box-shadow:0 10px 26px rgba(255,45,20,.26),inset 0 1px 0 rgba(255,255,255,.16)}
   .btn-primary:hover{transform:translateY(-1px);box-shadow:0 14px 32px rgba(255,45,20,.34),inset 0 1px 0 rgba(255,255,255,.16)}
@@ -154,7 +154,7 @@
   @keyframes rip{to{transform:scale(4);opacity:0}}
 
   /* ============ LAYOUT ============ */
-  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+  .wrap{max-width:1400px;margin:0 auto;padding:0 20px}
   section{padding:104px 0;scroll-margin-top:calc(var(--nav-h) + 12px);position:relative}
   section.band{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
   .sec-head{max-width:720px;margin:0 0 52px;text-align:left}
@@ -329,7 +329,7 @@
   .stat .lbl{color:var(--muted);font-size:13.5px;font-weight:500;margin-top:4px}
 
   /* ============ SERVICES ============ */
-  .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
   .svc{padding:32px 28px;border-radius:var(--radius);position:relative;overflow:hidden;transform-style:preserve-3d;transition:border-color .35s,box-shadow .35s;will-change:transform}
   .svc::before{content:"";position:absolute;inset:0;background:radial-gradient(420px 220px at var(--mx,50%) var(--my,0%),rgba(255,110,80,.08),transparent 65%);opacity:0;transition:opacity .4s;pointer-events:none}
   .svc:hover::before{opacity:1}
@@ -342,7 +342,7 @@
   .svc ul{list-style:none;margin:0 0 24px;padding:0;display:grid;gap:8px;transform:translateZ(14px)}
   .svc ul li{display:flex;gap:9px;align-items:center;color:var(--muted);font-size:14.5px}
   .svc ul li svg{width:15px;height:15px;color:var(--sky);flex:none}
-  .svc .btn{transform:translateZ(24px)}
+  .svc .btn{transform:translateZ(24px);width:100%}
 
   /* ============ SKILLS ============ */
   .skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px 44px}
@@ -360,7 +360,7 @@
   .filters button{border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--muted);font-weight:600;font-size:14px;padding:10px 19px;border-radius:999px;transition:all .3s;min-height:44px}
   .filters button:hover{color:var(--text);border-color:var(--line-strong)}
   .filters button.active{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 8px 20px rgba(0,0,0,.35)}
-  .proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .proj-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
   .proj{border-radius:var(--radius);overflow:hidden;transition:transform .5s var(--ease-out),box-shadow .5s,border-color .5s,opacity .4s}
   .proj:hover{transform:translateY(-5px);box-shadow:var(--glow);border-color:var(--line-strong)}
   .proj.hide{display:none}
@@ -500,12 +500,16 @@
   .form-note svg{width:15px;height:15px;flex:none;margin-top:2px;color:var(--cyan)}
 
   /* ============ FOOTER ============ */
-  footer{border-top:1px solid var(--line);padding:38px 0 110px;margin-top:10px}
-  .foot-in{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
+  footer{border-top:1px solid var(--line);padding:56px 0 110px;margin-top:10px;background:rgba(255,255,255,.015)}
+  .foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:36px}
+  .foot-grid h4{font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--text);margin-bottom:16px}
+  .foot-grid a{display:block;color:var(--muted);font-size:14.5px;font-weight:500;padding:5px 0}
+  .foot-grid a:hover{color:var(--text)}
+  .foot-desc{color:var(--muted);font-size:14.5px;margin-top:14px;max-width:340px;line-height:1.65}
+  .foot-bottom{margin-top:44px;padding-top:22px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
   footer p{color:var(--muted-2);font-size:14px}
-  footer nav{display:flex;gap:6px;flex-wrap:wrap}
-  footer nav a{color:var(--muted);font-size:14px;font-weight:600;padding:8px 10px;border-radius:8px}
-  footer nav a:hover{color:var(--text)}
+  @media(max-width:900px){.foot-grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:520px){.foot-grid{grid-template-columns:1fr;gap:28px}}
 
   /* Floating WhatsApp */
   .wa-float{position:fixed;right:20px;bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:120;
@@ -626,15 +630,17 @@
        the navbar, aligned with the content wrap's left edge, above the
        DEVELOPER word's band (the word starts at top:7% of the scene),
        clear of the name, the copy shade and the portrait. */
-    .hero>.avail{position:absolute;top:16px;left:max(20px,calc((100vw - 1180px)/2 + 20px));z-index:6}
+    .hero>.avail{position:absolute;top:16px;left:max(20px,calc((100vw - 1400px)/2 + 20px));z-index:6}
+  }
+  @media (max-width:1280px){
+    .svc-grid,.proj-grid,.prod-grid{grid-template-columns:repeat(3,1fr)}
   }
   @media (max-width:1024px){
     /* Nav collapses into the burger panel; logo + Hire Me stay visible */
     nav.links{display:none}
     .nav-cta{margin-left:auto}
     .burger{display:flex;margin-left:0}
-    .svc-grid{grid-template-columns:repeat(2,1fr)}
-    .proj-grid{grid-template-columns:repeat(2,1fr)}
+    .svc-grid,.proj-grid,.prod-grid{grid-template-columns:repeat(2,1fr)}
     .process-grid{grid-template-columns:repeat(3,1fr);gap:26px 14px}
     .process-grid::before{display:none}
     .stats{grid-template-columns:repeat(2,1fr)}
@@ -656,7 +662,19 @@
     .skills-grid{grid-template-columns:1fr}
   }
   @media (max-width:640px){
-    .svc-grid,.proj-grid{grid-template-columns:1fr}
+    .svc-grid,.proj-grid,.prod-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+    .svc{padding:18px 14px}
+    .svc-icon{width:42px;height:42px;margin-bottom:12px}
+    .svc-icon svg{width:21px;height:21px}
+    .svc h3{font-size:16px;margin-bottom:7px}
+    .svc>p{font-size:13px;margin-bottom:11px}
+    .svc ul{gap:6px;margin-bottom:16px}
+    .svc ul li{font-size:12.5px;gap:6px}
+    .svc .btn{width:100%;padding:10px 8px;font-size:13.5px}
+    .proj-body{padding:14px}
+    .proj-body h3{font-size:15.5px}
+    .proj-body p{font-size:13px;min-height:0;margin-bottom:12px}
+    .proj-cat{font-size:10px;padding:4px 8px}
     .process-grid{grid-template-columns:1fr 1fr}
     .f-row{grid-template-columns:1fr}
     .hero{padding-top:34px}
@@ -703,7 +721,7 @@
   }
 
   /* Digital Products */
-  .prod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .prod-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
   .prod-divider{grid-column:1/-1;font-weight:800;letter-spacing:.04em;text-transform:uppercase;font-size:13px;color:var(--muted);margin-top:18px}
   .prod-divider:first-child{margin-top:0}
   .prod-card{display:block;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--panel);text-decoration:none;transition:transform .5s var(--ease-out),box-shadow .5s,border-color .5s}
@@ -721,8 +739,7 @@
   .prod-store{text-align:center;margin-top:36px}
   .prod-store a{display:inline-block;background:var(--grad);color:#fff;font-weight:700;padding:14px 34px;border-radius:999px;text-decoration:none;box-shadow:var(--glow);transition:transform .4s var(--ease-out)}
   .prod-store a:hover{transform:translateY(-3px)}
-  @media(max-width:900px){.prod-grid{grid-template-columns:repeat(2,1fr)}}
-  @media(max-width:560px){.prod-grid{grid-template-columns:1fr;gap:16px}.prod-body h3{font-size:17px}}
+  @media(max-width:560px){.prod-body{padding:14px}.prod-body h3{font-size:15.5px}.prod-body p{font-size:13px}.prod-price{font-size:12.5px;padding:4px 9px}}
 </style>
 </head>
 <body>
@@ -904,7 +921,7 @@
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Advertising Campaign Management</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Social Media Growth Strategy</li>
         </ul>
-        <a class="btn btn-ghost btn-sm" data-wa data-wa-text="Hi Rifat! I'm interested in your Digital Marketing service." target="_blank" rel="noopener">Contact Me</a>
+        <a class="btn btn-ghost btn-sm" data-wa data-wa-text="Hi Rifat! I'm interested in your Digital Marketing service." target="_blank" rel="noopener">Start Order</a>
       </article>
 
       <article class="svc glass reveal reveal-d1" data-tilt>
@@ -917,7 +934,7 @@
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Responsive Website</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Modern UI/UX Design</li>
         </ul>
-        <a class="btn btn-ghost btn-sm" data-wa data-wa-text="Hi Rifat! I'm interested in your Web Design service." target="_blank" rel="noopener">Contact Me</a>
+        <a class="btn btn-ghost btn-sm" data-wa data-wa-text="Hi Rifat! I'm interested in your Web Design service." target="_blank" rel="noopener">Start Order</a>
       </article>
 
       <article class="svc glass reveal reveal-d2" data-tilt>
@@ -930,7 +947,7 @@
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Reels and Shorts</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Promotional Videos</li>
         </ul>
-        <a class="btn btn-ghost btn-sm" data-wa data-wa-text="Hi Rifat! I'm interested in your Video Editing service." target="_blank" rel="noopener">Contact Me</a>
+        <a class="btn btn-ghost btn-sm" data-wa data-wa-text="Hi Rifat! I'm interested in your Video Editing service." target="_blank" rel="noopener">Start Order</a>
       </article>
 
       <article class="svc glass reveal" data-tilt>
@@ -943,7 +960,7 @@
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Technical SEO</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Website Optimization</li>
         </ul>
-        <a class="btn btn-ghost btn-sm" data-wa data-wa-text="Hi Rifat! I'm interested in your SEO Optimization service." target="_blank" rel="noopener">Contact Me</a>
+        <a class="btn btn-ghost btn-sm" data-wa data-wa-text="Hi Rifat! I'm interested in your SEO Optimization service." target="_blank" rel="noopener">Start Order</a>
       </article>
 
       <article class="svc glass reveal reveal-d1" data-tilt>
@@ -956,7 +973,7 @@
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Web Application UI</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Automation Solutions</li>
         </ul>
-        <a class="btn btn-ghost btn-sm" data-wa data-wa-text="Hi Rifat! I'm interested in a Telegram Bot / Web App project." target="_blank" rel="noopener">Contact Me</a>
+        <a class="btn btn-ghost btn-sm" data-wa data-wa-text="Hi Rifat! I'm interested in a Telegram Bot / Web App project." target="_blank" rel="noopener">Start Order</a>
       </article>
 
       <article class="svc glass reveal reveal-d2" data-tilt>
@@ -1316,13 +1333,31 @@
 </main>
 
 <footer>
-  <div class="wrap foot-in">
-    <a class="brand" href="#home" style="font-size:18px"><span class="mark" style="width:32px;height:32px;font-size:16px;border-radius:10px">R</span>Rifat<em>.</em></a>
-    <nav aria-label="Footer">
-      <a href="#about">About</a><a href="#services">Services</a><a href="#skills">Skills</a><a href="#portfolio">My Projects</a>
-        <a href="#products">Products</a><a href="#pricing">Pricing</a><a href="#contact">Order Now</a><a href="blog.html">Blog</a>
-    </nav>
-    <p>© <span id="year">2026</span> Rifat Hasan — Digital Marketer · Web Designer · Video Editor · SEO Specialist · Telegram Bot Developer · <a href="mailto:rh2654115@gmail.com">rh2654115@gmail.com</a></p>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="#home" style="font-size:20px"><span class="mark" style="width:34px;height:34px;font-size:17px;border-radius:10px">R</span>Rifat<em>.</em></a>
+        <p class="foot-desc">Digital Marketer, Web Designer, Video Editor, SEO Specialist and Telegram Bot Developer in Bangladesh. Real projects, honest scope, clear communication.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <a href="#about">About Me</a><a href="#skills">Skills</a><a href="#portfolio">My Projects</a><a href="#products">Products</a><a href="blog.html">Blog</a>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <a href="telegram-bot.html">Telegram Bot</a><a href="web-design.html">Web Design</a><a href="video-editing.html">Video Editing</a><a href="#services">All Services</a><a href="#pricing">Pricing</a>
+      </div>
+      <div>
+        <h4>Start a Project</h4>
+        <a href="#contact">Order Now</a>
+        <a href="https://wa.me/8801580903948" target="_blank" rel="noopener">WhatsApp: +880 1580-903948</a>
+        <a href="mailto:rh2654115@gmail.com">rh2654115@gmail.com</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>© <span id="year">2026</span> Rifat Hasan. All rights reserved.</p>
+      <p>Built and maintained by Rifat Hasan</p>
+    </div>
   </div>
 </footer>
 
