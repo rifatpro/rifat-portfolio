@@ -54,7 +54,7 @@ var SITE = {
       url: "https://nexvive-wear.onrender.com" }
   ],
   /* Pricing — EDITABLE PLACEHOLDERS */
-  prices:   { basic: "Price on request", standard: "Price on request", premium: "Price on request" },
+  prices:   { basic: "৳4,999", standard: "৳9,999", premium: "৳19,999" },
   delivery: { basic: "Delivery time confirmed per project", standard: "Delivery time confirmed per project", premium: "Delivery time confirmed per project" },
   /* Testimonials — SAMPLE PLACEHOLDERS ONLY. Replace with real reviews. */
   testimonials: [
